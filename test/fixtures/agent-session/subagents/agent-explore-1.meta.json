@@ -1,0 +1,9 @@
+{
+  "agentType": "Explore",
+  "description": "Trace cache invalidation",
+  "name": "explore-1",
+  "toolUseId": "agent-use-02",
+  "spawnDepth": 1,
+  "model": "claude-sonnet-4-6",
+  "taskKind": "explore"
+}

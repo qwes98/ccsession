@@ -1,0 +1,141 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderMarkdown snapshot > matches the recorded report for the tool session 1`] = `
+"# Claude Code Session
+
+## Session Metadata
+
+| Field | Value |
+| --- | --- |
+| Session ID | tool-session |
+| Project directory | /home/dev/demo-app |
+| Project directory source | a cwd recorded in the transcript |
+| Started (UTC) | 2026-08-30 11:00 UTC |
+| Ended (UTC) | 2026-08-30 11:00 UTC |
+| Duration | 17s |
+| Claude version | unknown |
+| Git branch | unknown |
+| Timestamp source | recorded in the transcript |
+| Transcript | <fixture transcript> |
+| Subagent transcripts | 0 |
+
+Every value shown as \`unknown\` was not recorded in the transcript.
+
+## User Prompts
+
+**1.** sequence 0001 · 2026-08-30 11:00 UTC · detection: origin_field
+
+> Implement login
+
+Prompt text is reproduced as recorded, with Markdown control characters escaped.
+
+## Assistant Messages
+
+**1.** sequence 0002 · 2026-08-30 11:00 UTC · model: claude-sonnet-4-6
+
+> I will look at the project notes and the auth module first.
+
+**2.** sequence 0019 · 2026-08-30 11:00 UTC · model: claude-sonnet-4-6
+
+> login now issues a token. The suite reports 4 passed and the type checker reports 0 errors.
+
+## Activity Timeline
+
+| Seq | Type | Source | Summary | Result |
+| --- | --- | --- | --- | --- |
+| 0001 | prompt | main | Implement login |  |
+| 0002 | assistant | main | I will look at the project notes and the auth module first. |  |
+| 0003 | read | main | /home/dev/demo-app/CLAUDE.md |  |
+| 0005 | read | main | /home/dev/demo-app/src/auth.ts |  |
+| 0007 | edit | main | /home/dev/demo-app/src/auth.ts |  |
+| 0009 | command | main | pnpm test | failed |
+| 0011 | read | main | /home/dev/demo-app/tests/auth.test.ts |  |
+| 0013 | edit | main | /home/dev/demo-app/src/auth.ts |  |
+| 0015 | command | main | pnpm test | success |
+| 0017 | command | main | pnpm typecheck | success |
+| 0019 | assistant | main | login now issues a token. The suite reports 4 passed and the type checker reports 0 errors. |  |
+
+The timeline is derived from observed events: one item per user prompt, assistant message, and tool call. \`Result\` is blank where the transcript stated no outcome.
+
+## Files Read
+
+- /home/dev/demo-app/CLAUDE.md — kind: documentation (inferred) — reads 1, searches 0, edits 0, writes 0 — lane: main
+- /home/dev/demo-app/src/auth.ts — kind: source (inferred) — reads 1, searches 0, edits 2, writes 0 — lane: main
+- /home/dev/demo-app/tests/auth.test.ts — kind: test (inferred) — reads 1, searches 0, edits 0, writes 0 — lane: main
+
+_File type classification is inferred from path conventions._
+
+## Files Searched
+
+_None observed._
+
+## Files Modified
+
+- /home/dev/demo-app/src/auth.ts — kind: source (inferred) — reads 1, searches 0, edits 2, writes 0 — lane: main
+
+_File type classification is inferred from path conventions._
+
+## Files Created
+
+_None observed._
+
+## Shell Commands
+
+| Seq | Command | Category | Result |
+| --- | --- | --- | --- |
+| 0009 | pnpm test | test | failed |
+| 0015 | pnpm test | test | success |
+| 0017 | pnpm typecheck | typecheck | success |
+
+_Command category is inferred from the command text._
+
+## Skills
+
+_None observed._
+
+## Agents
+
+_None observed._
+
+## MCP Activity
+
+_None observed._
+
+## Derived Facts
+
+- Files with an observed Read before the first modification: 2
+- Files observed (read or searched) before the first modification: 2
+  - /home/dev/demo-app/CLAUDE.md
+  - /home/dev/demo-app/src/auth.ts
+- First observed modification: sequence 0007
+- Last observed modification: sequence 0013
+- Commands observed after the last modification: 2
+  - 0015 — test — pnpm test
+  - 0017 — typecheck — pnpm typecheck
+- Test command after the last modification: yes
+- Lint command after the last modification: no
+- Typecheck command after the last modification: yes
+- Build command after the last modification: no
+- Modified files without an observed direct Read: 0
+- Repeated commands: 1
+  - 2 runs — pnpm test — sequences 0009, 0015
+- Commands recorded as failed: 1
+  - 0009 — pnpm test
+    - Next run of the same command: sequence 0015
+    - Activity recorded in between: 2
+      - 0011 — read — /home/dev/demo-app/tests/auth.test.ts
+      - 0013 — edit — /home/dev/demo-app/src/auth.ts
+- Tool calls recorded in the main lane: 8
+- Tool calls recorded in subagent lanes: 0
+
+_Every value in this section is computed from observed events. "Modified files without an observed direct Read" means only that no such Read event appears in the transcript: file content can reach a session through search results, shell output, or other tool output that this field does not track._
+
+## Parser Warnings
+
+_No parser warnings were recorded._
+
+---
+
+This report describes activity observed in the session transcript. It states what the transcript recorded and makes no assessment of it.
+"
+`;
